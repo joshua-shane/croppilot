@@ -1,0 +1,23 @@
+# data & artifacts (never commit raw datasets or trained models)
+data/*.csv
+models/*.joblib
+models/*.json
+mlruns/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# notebooks / os
+.ipynb_checkpoints/
+.DS_Store
+.env
+*.log
