@@ -53,9 +53,15 @@ def _shap_matrix(estimator: Any, Z: pd.DataFrame, background: np.ndarray | None)
     try:
         import shap
 
-        if background is None:
-            background = Z.iloc[:1].to_numpy()
-        explainer = shap.Explainer(estimator, background)
+        # TreeExplainer computes exact expectations without a background;
+        # using the row itself as background would zero out every impact.
+        if background is not None:
+            explainer = shap.Explainer(estimator, background)
+        else:
+            try:
+                explainer = shap.Explainer(estimator)
+            except Exception:  # linear models need a background dataset
+                explainer = shap.Explainer(estimator, Z.iloc[:1].to_numpy())
         vals = np.asarray(explainer(Z.to_numpy()).values)
         return vals[0]
     except Exception:

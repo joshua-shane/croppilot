@@ -1,0 +1,11 @@
+FROM python:3.11-slim
+WORKDIR /srv/croppilot
+ENV PIP_NO_CACHE_DIR=1 PYTHONUNBUFFERED=1
+
+COPY requirements.txt ./
+RUN pip install numpy pandas scikit-learn xgboost joblib "fastapi>=0.110" "uvicorn[standard]" pydantic kagglehub
+
+COPY src ./src
+ENV CROPPLOT_AUTOSTART=1
+EXPOSE 8000
+CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
