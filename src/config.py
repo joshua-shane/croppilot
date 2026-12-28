@@ -35,10 +35,18 @@ CROP_COL = "Crop"
 AREA_COL = "Area_in_hectares"
 PRODUCTION_COL = "Production_in_tons"
 REG_FEATURES = [
-    "N", "P", "K", "pH", "temperature", "rainfall",
-    CROP_COL, SEASON_COL, REGION_COL,
+    "N",
+    "P",
+    "K",
+    "pH",
+    "temperature",
+    "rainfall",
+    CROP_COL,
+    SEASON_COL,
+    REGION_COL,
 ]
 
 # Unit conversions for total-harvest reporting
-TONNES_PER_QUINTAL = 20.0
+# 1 quintal = 100 kg, 1 tonne = 1000 kg  =>  1 tonne = 10 quintals
+QUINTALS_PER_TONNE = 10.0
 KG_PER_TONNE = 1000.0

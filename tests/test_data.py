@@ -51,5 +51,5 @@ def test_fertilizer_has_all_crops(reg_df: pd.DataFrame) -> None:
 
 
 def test_unit_constants() -> None:
-    assert config.TONNES_PER_QUINTAL == 20.0
+    assert config.QUINTALS_PER_TONNE == 10.0  # 1 quintal = 100 kg
     assert config.KG_PER_TONNE == 1000.0
